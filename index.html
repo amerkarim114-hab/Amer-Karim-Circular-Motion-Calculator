@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim Circular Motion Calculator</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim Circular Motion Calculator</h1>
+  <p>العجلة المركزية والقوة، المنعطفات المائلة، البندول المخروطي، والدورة الرأسية</p>
+</header>
+<main>
+<section>
+  <h2>1) العجلة المركزية والقوة</h2>
+  <div class="grid">
+    <div><label for="m">الكتلة m (kg)</label><input id="m" value="2"></div>
+    <div><label for="v">السرعة v (m/s)</label><input id="v" value="10"></div>
+    <div><label for="r">نصف القطر r (m)</label><input id="r" value="5"></div>
+  </div>
+  <p class="hint">a = v²/r و F = m v²/r. القوة تتجه نحو المركز.</p>
+  <p style="margin-top:12px"><button onclick="runForce()">احسب</button></p>
+  <div id="fout"></div>
+</section>
+<section>
+  <h2>2) من الزمن الدوري أو السرعة الزاوية</h2>
+  <div class="grid">
+    <div><label for="m2">الكتلة (kg)</label><input id="m2" value="0.5"></div>
+    <div><label for="r2">نصف القطر (m)</label><input id="r2" value="1.5"></div>
+    <div><label for="T">الزمن الدوري T (s)</label><input id="T" value="2"></div>
+    <div><label for="om">السرعة الزاوية ω (rad/s)</label><input id="om" value="3"></div>
+    <div><label for="rpm">أو لفة/دقيقة</label><input id="rpm" value="120"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runPeriod()">احسب</button></p>
+  <div id="pout"></div>
+</section>
+<section>
+  <h2>3) المنعطف المائل</h2>
+  <div class="grid">
+    <div><label for="vb">سرعة التصميم (m/s)</label><input id="vb" value="20"></div>
+    <div><label for="rb">نصف قطر المنعطف (m)</label><input id="rb" value="100"></div>
+    <div><label for="mu">معامل الاحتكاك μ</label><input id="mu" value="0.4"></div>
+    <div><label for="th">أو زاوية الميل (درجة)</label><input id="th" value="20"></div>
+  </div>
+  <p class="hint">بدون احتكاك: tan θ = v²/(r g). مع الاحتكاك تزيد السرعة المسموحة.</p>
+  <p style="margin-top:12px"><button onclick="runBank()">احسب</button></p>
+  <div id="bout"></div>
+</section>
+<section>
+  <h2>4) البندول المخروطي والدورة الرأسية</h2>
+  <div class="grid">
+    <div><label for="mc">الكتلة (kg)</label><input id="mc" value="0.5"></div>
+    <div><label for="L">طول الخيط L (m)</label><input id="L" value="1"></div>
+    <div><label for="ang">زاوية الخيط (درجة)</label><input id="ang" value="30"></div>
+    <div><label for="rl">نصف قطر الدورة (m)</label><input id="rl" value="5"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runPendulum()">احسب</button></p>
+  <div id="cout"></div>
+</section>
+<footer>أداة طالب غير رسمية، من إعداد Amer Karim</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function n(v){return Number(v).toPrecision(4)}
+function runForce(){
+  var box=$('fout');
+  try{
+    var a=CircMotionCore.centripetalAcceleration(Number($('v').value),Number($('r').value));
+    var F=CircMotionCore.centripetalForce(Number($('m').value),Number($('v').value),Number($('r').value));
+    box.innerHTML='<table>'
+      +'<tr><th>العجلة المركزية a</th><td class="num">'+n(a)+' m/s²</td></tr>'
+      +'<tr><th>القوة المركزية F</th><td class="num">'+n(F)+' N</td></tr>'
+      +'<tr><th>وزن الجسم mg</th><td class="num">'+n(Number($('m').value)*9.81)+' N</td></tr>'
+      +'</table><p class="hint">لو ضاع الاحتكاك فجأة يتحرك الجسم في خط مستقيم مماس للدائرة، لا للخارج.</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runPeriod(){
+  var box=$('pout');
+  try{
+    var m=Number($('m2').value),r=Number($('r2').value);
+    var p=CircMotionCore.fromPeriod(m,r,Number($('T').value));
+    var w=CircMotionCore.fromOmega(m,r,Number($('om').value));
+    var rpm=CircMotionCore.rpmToRadPerSecond(Number($('rpm').value));
+    box.innerHTML='<table>'
+      +'<tr><th>السرعة من الزمن الدوري</th><td class="num">'+n(p.v)+' m/s</td></tr>'
+      +'<tr><th>القوة من الزمن الدوري</th><td class="num">'+n(p.F)+' N</td></tr>'
+      +'<tr><th>السرعة الزاوية ω</th><td class="num">'+n(p.omega)+' rad/s</td></tr>'
+      +'<tr><th>السرعة من ω المعطاة</th><td class="num">'+n(w.v)+' m/s</td></tr>'
+      +'<tr><th>القوة من ω المعطاة</th><td class="num">'+n(w.F)+' N</td></tr>'
+      +'<tr><th>لفة/دقيقة إلى rad/s</th><td class="num">'+n(rpm)+'</td></tr>'
+      +'</table><p class="hint">v = 2πr/T = ωr، و a = v²/r = ω²r.</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runBank(){
+  var box=$('bout');
+  try{
+    var ang=CircMotionCore.bankedAngle(Number($('vb').value),Number($('rb').value));
+    var vmax=CircMotionCore.maxSpeedOnBank(Number($('th').value),Number($('rb').value),Number($('mu').value));
+    var dry=CircMotionCore.maxSpeedOnBank(Number($('th').value),Number($('rb').value),0);
+    box.innerHTML='<table>'
+      +'<tr><th>زاوية الميل المطلوبة</th><td class="num">'+n(ang)+'°</td></tr>'
+      +'<tr><th>أقصى سرعة بالزاوية والاحتكاك</th><td class="num">'+n(vmax)+' m/s</td></tr>'
+      +'<tr><th>أقصى سرعة بدون احتكاك (نفس الزاوية)</th><td class="num">'+n(dry)+' m/s</td></tr>'
+      +'</table><p class="hint">الاحتكاك يرفع السرعة المسموحة. لو الميل أكبر من اللازم تنزلق السيارة للداخل.</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runPendulum(){
+  var box=$('cout');
+  try{
+    var c=CircMotionCore.conicalPendulum(Number($('mc').value),Number($('L').value),Number($('ang').value));
+    var vmin=CircMotionCore.loopMinSpeed(Number($('rl').value));
+    box.innerHTML='<table>'
+      +'<tr><th>الزمن الدوري للبندول</th><td class="num">'+n(c.period)+' s</td></tr>'
+      +'<tr><th>نصف قطر الدائرة</th><td class="num">'+n(c.radius)+' m</td></tr>'
+      +'<tr><th>سرعة الكرة</th><td class="num">'+n(c.v)+' m/s</td></tr>'
+      +'<tr><th>شد الخيط</th><td class="num">'+n(c.tension)+' N</td></tr>'
+      +'<tr><th>أقل سرعة أعلى دورة رأسية</th><td class="num">'+n(vmin)+' m/s</td></tr>'
+      +'</table><p class="hint">البندول: T = 2π√(L cos θ / g). أعلى الدورة الرأسية: v ≥ √(g r) حتى يبقى الحبل مشدودًا.</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+runForce();runPeriod();runBank();runPendulum();
+</script>
+</html>
