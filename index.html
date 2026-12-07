@@ -90,7 +90,7 @@ function runForce(){
     box.innerHTML='<table>'
       +'<tr><th>العجلة المركزية a</th><td class="num">'+n(a)+' m/s²</td></tr>'
       +'<tr><th>القوة المركزية F</th><td class="num">'+n(F)+' N</td></tr>'
-      +'<tr><th>وزن الجسم mg</th><td class="num">'+n(Number($('m').value)*9.81)+' N</td></tr>'
+      +'<tr><th>وزن الجسم mg</th><td class="num">'+n(Number($('m').value)*9.8)+' N</td></tr>'
       +'</table><p class="hint">لو ضاع الاحتكاك فجأة يتحرك الجسم في خط مستقيم مماس للدائرة، لا للخارج.</p>';
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
