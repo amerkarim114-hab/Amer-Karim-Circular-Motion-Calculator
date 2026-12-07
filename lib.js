@@ -1,7 +1,7 @@
 // Amer Karim Circular Motion Calculator (no DOM, SI)
 (function (root) {
   'use strict';
-  var G = 9.81;
+  var G = 9.8;
 
   function real(v, name) {
     var n = Number(v);
