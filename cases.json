@@ -1,0 +1,374 @@
+[
+  {
+    "name": "force worked example",
+    "input": "force 2 10 5",
+    "expected": [
+      20,
+      40,
+      19.6
+    ]
+  },
+  {
+    "name": "zero speed",
+    "input": "force 2 0 5",
+    "expected": [
+      0,
+      0,
+      19.6
+    ]
+  },
+  {
+    "name": "signed velocity keeps force magnitude",
+    "input": "force 2 -10 5",
+    "expected": [
+      20,
+      40,
+      19.6
+    ]
+  },
+  {
+    "name": "period example",
+    "input": "period 2 5 2",
+    "expected": [
+      15.707963267948966,
+      49.34802200544679,
+      98.69604401089359,
+      3.141592653589793
+    ]
+  },
+  {
+    "name": "zero angular speed",
+    "input": "omega 2 5 0",
+    "expected": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "negative angular speed",
+    "input": "omega 2 5 -2",
+    "expected": [
+      10,
+      20,
+      40
+    ]
+  },
+  {
+    "name": "full turn per second",
+    "input": "rpm 60",
+    "expected": [
+      6.283185307179586
+    ]
+  },
+  {
+    "name": "design angle at v squared equal to r g",
+    "input": "bankAngle 7 5",
+    "expected": [
+      45
+    ]
+  },
+  {
+    "name": "frictionless equilibrium at 45 degrees",
+    "input": "bankSpeed 45 5 0",
+    "expected": [
+      7
+    ]
+  },
+  {
+    "name": "flat frictional track",
+    "input": "bankSpeed 0 5 .25",
+    "expected": [
+      3.5
+    ]
+  },
+  {
+    "name": "friction raises upper bound",
+    "input": "bankSpeed 45 5 .5",
+    "expected": [
+      12.12435565298214
+    ]
+  },
+  {
+    "name": "no finite upper bound in ideal model",
+    "input": "bankSpeed 60 5 2",
+    "expected": "NO_FINITE_BOUND"
+  },
+  {
+    "name": "conical pendulum example",
+    "input": "pendulum .5 1 30",
+    "expected": [
+      1.86780763514243,
+      0.5,
+      1.68196798989433,
+      5.65803263805833
+    ]
+  },
+  {
+    "name": "taut loop threshold",
+    "input": "loop 5",
+    "expected": [
+      7
+    ]
+  },
+  {
+    "name": "zero radius",
+    "input": "force 2 5 0",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "negative mass",
+    "input": "force -2 5 1",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "zero period",
+    "input": "period 1 2 0",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "negative friction",
+    "input": "bankSpeed 20 5 -1",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "negative bank angle",
+    "input": "bankSpeed -5 5 1",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "vertical bank angle",
+    "input": "bankSpeed 90 5 1",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "zero pendulum angle",
+    "input": "pendulum 2 3 0",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "horizontal pendulum angle",
+    "input": "pendulum 2 3 90",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "nonfinite value",
+    "input": "force 2 NaN 1",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "malformed token",
+    "input": "force 2 hello 1",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "missing parameter",
+    "input": "force 2 1",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "overflow",
+    "input": "force 1 1e200 1",
+    "expected": "OUT_OF_RANGE"
+  },
+  {
+    "name": "unknown operation",
+    "input": "missing 1",
+    "expected": "UNKNOWN_MODE"
+  },
+  {
+    "name": "angular relation sample 1",
+    "input": "omega 3.5 15.0 2.75",
+    "expected": [
+      41.25,
+      113.4375,
+      397.03125
+    ]
+  },
+  {
+    "name": "angular relation sample 2",
+    "input": "omega 0.5 21.0 10.5",
+    "expected": [
+      220.5,
+      2315.25,
+      1157.625
+    ]
+  },
+  {
+    "name": "angular relation sample 3",
+    "input": "omega 13.0 20.25 6.0",
+    "expected": [
+      121.5,
+      729.0,
+      9477.0
+    ]
+  },
+  {
+    "name": "angular relation sample 4",
+    "input": "omega 13.0 6.0 11.25",
+    "expected": [
+      67.5,
+      759.375,
+      9871.875
+    ]
+  },
+  {
+    "name": "angular relation sample 5",
+    "input": "omega 19.25 5.75 9.0",
+    "expected": [
+      51.75,
+      465.75,
+      8965.6875
+    ]
+  },
+  {
+    "name": "angular relation sample 6",
+    "input": "omega 9.25 22.0 19.75",
+    "expected": [
+      434.5,
+      8581.375,
+      79377.71875
+    ]
+  },
+  {
+    "name": "angular relation sample 7",
+    "input": "omega 2.5 20.5 21.25",
+    "expected": [
+      435.625,
+      9257.03125,
+      23142.578125
+    ]
+  },
+  {
+    "name": "angular relation sample 8",
+    "input": "omega 11.0 9.75 2.25",
+    "expected": [
+      21.9375,
+      49.359375,
+      542.953125
+    ]
+  },
+  {
+    "name": "angular relation sample 9",
+    "input": "omega 8.25 24.25 21.0",
+    "expected": [
+      509.25,
+      10694.25,
+      88227.5625
+    ]
+  },
+  {
+    "name": "angular relation sample 10",
+    "input": "omega 8.25 13.75 16.25",
+    "expected": [
+      223.4375,
+      3630.859375,
+      29954.58984375
+    ]
+  },
+  {
+    "name": "angular relation sample 11",
+    "input": "omega 7.5 5.25 23.5",
+    "expected": [
+      123.375,
+      2899.3125,
+      21744.84375
+    ]
+  },
+  {
+    "name": "angular relation sample 12",
+    "input": "omega 11.0 11.25 7.25",
+    "expected": [
+      81.5625,
+      591.328125,
+      6504.609375
+    ]
+  },
+  {
+    "name": "angular relation sample 13",
+    "input": "omega 12.75 14.75 12.25",
+    "expected": [
+      180.6875,
+      2213.421875,
+      28221.12890625
+    ]
+  },
+  {
+    "name": "angular relation sample 14",
+    "input": "omega 5.25 15.0 12.0",
+    "expected": [
+      180.0,
+      2160.0,
+      11340.0
+    ]
+  },
+  {
+    "name": "angular relation sample 15",
+    "input": "omega 23.75 10.25 19.75",
+    "expected": [
+      202.4375,
+      3998.140625,
+      94955.83984375
+    ]
+  },
+  {
+    "name": "angular relation sample 16",
+    "input": "omega 4.0 24.75 6.25",
+    "expected": [
+      154.6875,
+      966.796875,
+      3867.1875
+    ]
+  },
+  {
+    "name": "angular relation sample 17",
+    "input": "omega 2.0 10.5 15.25",
+    "expected": [
+      160.125,
+      2441.90625,
+      4883.8125
+    ]
+  },
+  {
+    "name": "angular relation sample 18",
+    "input": "omega 8.5 17.0 3.25",
+    "expected": [
+      55.25,
+      179.5625,
+      1526.28125
+    ]
+  },
+  {
+    "name": "angular relation sample 19",
+    "input": "omega 9.0 24.5 13.5",
+    "expected": [
+      330.75,
+      4465.125,
+      40186.125
+    ]
+  },
+  {
+    "name": "angular relation sample 20",
+    "input": "omega 12.5 18.25 3.0",
+    "expected": [
+      54.75,
+      164.25,
+      2053.125
+    ]
+  },
+  {
+    "name": "singular limit at 45 degrees",
+    "input": "bankSpeed 45 5 1",
+    "expected": "NO_FINITE_BOUND"
+  },
+  {
+    "name": "reject hexadecimal input",
+    "input": "force 2 0xff 5",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "reject underscore input",
+    "input": "force 2 1_0 5",
+    "expected": "INVALID_INPUT"
+  }
+]
