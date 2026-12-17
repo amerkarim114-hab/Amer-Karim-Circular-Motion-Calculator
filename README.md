@@ -1,3 +1,11 @@
+<!-- ak-author -->
+<p align="center">
+  <a href="https://eng-amer-karim.vercel.app"><img src="author.png" width="88" height="88" alt="Eng. Amer Karim"></a><br>
+  <a href="https://eng-amer-karim.vercel.app"><b>Eng. Amer Karim</b> — Senior 2027 · One Day or One Day</a>
+</p>
+
+---
+
 # Amer Karim Circular Motion Calculator
 
 Circular motion for secondary-school physics: centripetal acceleration and force, motion from a period or angular velocity, banked turns with and without friction, the conical pendulum, and the minimum speed at the top of a vertical loop.
